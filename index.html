@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Animated Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotateX(0deg) rotateY(0deg); }
+        100% { transform: rotateX(360deg) rotateY(360deg); }
+      }
+      .animate-spin-slow {
+        animation: spin 20s linear infinite;
+      }
+      
+      .backface-hidden {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        transition: background-color 0.3s ease-in-out, backdrop-filter 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+      }
+
+      .scrolled {
+        background-color: rgba(15, 23, 42, 0.8); /* bg-slate-900/80 */
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-900 text-slate-300 font-sans leading-normal tracking-tight">
+    <!-- Background Gradient -->
+    <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
+    
+    <!-- Header -->
+    <header id="header" class="sticky-header">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#home" class="text-2xl font-bold text-white hover:text-cyan-400 transition-colors">
+          <span class="text-cyan-400"></span>My Portfolio<span class="text-cyan-400"></span>
+        </a>
+        <nav class="hidden md:flex space-x-8">
+          <a href="#home" class="text-lg text-slate-300 hover:text-cyan-400 transition-colors duration-300 relative group">
+              Home
+              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+            </a>
+          <a href="#projects" class="text-lg text-slate-300 hover:text-cyan-400 transition-colors duration-300 relative group">
+              Projects
+              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+            </a>
+          <a href="#about" class="text-lg text-slate-300 hover:text-cyan-400 transition-colors duration-300 relative group">
+              About
+              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+            </a>
+          <a href="#contact" class="text-lg text-slate-300 hover:text-cyan-400 transition-colors duration-300 relative group">
+              Contact
+              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+            </a>
+        </nav>
+        <button class="md:hidden text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="relative z-10">
+      <!-- Hero Section -->
+      <section id="home" class="container mx-auto px-6 py-24 md:py-32 flex flex-col md:flex-row items-center justify-between min-h-screen">
+          <div class="md:w-1/2 text-center md:text-left mb-16 md:mb-0">
+              <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 leading-tight">
+                Hello, I'm Sagar
+
+              </h1>
+              <h2 class="text-2xl md:text-3xl font-light text-cyan-400 mb-8">
+            STUDENT OF BTech
+              </h2>
+              <p class="text-lg text-slate-400 mb-10 max-w-xl mx-auto md:mx-0">
+               
+I build interactive websites, small web apps and UI designs. This is a clean class-ready portfolio template — edit the content and screenshots to match your projects.
+              </p>
+              <a href="#contact" class="bg-cyan-500 text-white font-bold py-3 px-8 rounded-full hover:bg-cyan-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-500/20">
+                Get In Touch
+              </a>
+          </div>
+          <div class="md:w-1/2 flex justify-center items-center" style="perspective: 1000px;">
+              <!-- Animated Cube -->
+              <div class="w-[200px] h-[200px] relative animate-spin-slow" style="transform-style: preserve-3d;">
+                  <div class="absolute w-[200px] h-[200px] bg-slate-800/50 border border-cyan-500/50 flex justify-center items-center text-5xl text-cyan-400" style="transform: rotateY(0deg) translateZ(100px);">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 fill-current"><title>React</title><path d="M12.001 2.002c-5.522 0-10 4.477-10 10s4.478 10 10 10 10-4.477 10-10-4.478-10-10-10zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" /><path d="M12.152 11.233c.523-1.999 1.953-3.13 3.552-3.13.738 0 1.455.19 2.059.571l-1.09 1.839c-.39-.232-.84-.369-1.321-.369-.998 0-1.802.721-2.001 1.631l-5.14-2.969c.523-1.999 1.953-3.13 3.552-3.13.738 0 1.455.19 2.059.571l-1.09 1.839c-.39-.232-.84-.369-1.321-.369-.998 0-1.802.721-2.001 1.631L12.152 11.233zM8.82 14.509c-.523 1.999-1.953 3.13-3.552 3.13-.738 0-1.455-.19-2.059-.571l1.09-1.839c.39.232.84.369 1.321.369.998 0 1.802-.721 2.001-1.631l5.14 2.969c-.523 1.999-1.953 3.13-3.552 3.13-.738 0-1.455-.19-2.059-.571l1.09-1.839c.39.232.84.369 1.321.369.998 0 1.802-.721 2.001-1.631L8.82 14.509z" /><ellipse cx="12" cy="12" rx="2.439" ry="2.439" /></svg>
+                  </div>
+                  <div class="absolute w-[200px] h-[200px] bg-slate-800/50 border border-cyan-500/50 flex justify-center items-center text-5xl text-cyan-400" style="transform: rotateY(90deg) translateZ(100px);">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 fill-current"><title>TypeScript</title><path d="M1.5 0 h21 v24 h-21 z M3.8 3.2 h16.4 v13.2 h-16.4 z M11.1 13.5 l -3.4 -7.2 h 1.5 l 2.6 5.6 l 2.6 -5.6 h 1.5 l -3.4 7.2 v 3.2 h -1.4 z"/></svg>
+                  </div>
+                  <div class="absolute w-[200px] h-[200px] bg-slate-800/50 border border-cyan-500/50 flex justify-center items-center text-5xl text-cyan-400" style="transform: rotateY(180deg) translateZ(100px);">
+                    <svg role="img" viewBox="0 0 24 24" class="w-16 h-16 fill-current" xmlns="http://www.w3.org/2000/svg"><title>Tailwind CSS</title><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
+                  </div>
+                  <div class="absolute w-[200px] h-[200px] bg-slate-800/50 border border-cyan-500/50 flex justify-center items-center text-5xl text-cyan-400" style="transform: rotateY(-90deg) translateZ(100px);">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 fill-current"><title>Node.js</title><path d="M11.75 0C5.263 0 0 5.262 0 11.751c0 6.488 5.263 11.75 11.75 11.75 6.489 0 11.75-5.262 11.75-11.75C23.5 5.262 18.239 0 11.75 0zm6.757 18.231c-.332.392-.76.62-1.229.62-.602 0-1.11-.29-1.428-.857l-2.63-4.577-1.48 2.572v2.246c0 .59-.472 1.062-1.062 1.062s-1.062-.472-1.062-1.062v-6.326c0-.59.472-1.062 1.062-1.062s1.062.472 1.062 1.062v2.261l3.864-6.669c.319-.553.826-.843 1.413-.843.47 0 .897.228 1.23.62.662.778.618 1.95-.102 2.657l-2.457 4.237 2.457 4.237c.72.707.765 1.88-.103 2.657z"/></svg>
+                  </div>
+                  <div class="absolute w-[200px] h-[200px] bg-slate-800/50 border border-cyan-500/50 flex justify-center items-center text-5xl text-cyan-400" style="transform: rotateX(90deg) translateZ(100px);">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 fill-current"><title>HTML5</title><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438zM8.5 8.5h7L15 4l-6 .012zm.4 10.5l5.5-1.5L16 9H5.4l.4 5h6.2l-.4 2-2.3.6-2.2-.6-.1-2.5H6l.3 4.5z"/></svg>
+                  </div>
+                  <div class="absolute w-[200px] h-[200px] bg-slate-800/50 border border-cyan-500/50 flex justify-center items-center text-5xl text-cyan-400" style="transform: rotateX(-90deg) translateZ(100px);">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 fill-current"><title>CSS3</title><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438zM18.5 4l-12.5.01L6.5 6H18l-.4 4H5.5l.4 4h11.7l-.5 4-4.1 1.2-4-1.2-.3-3H7.5l.6 6.5 4 1.5 3.9-1.5.9-10.5z"/></svg>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="py-20 bg-slate-900/50">
+          <div class="container mx-auto px-6">
+              <h2 class="text-4xl font-bold text-center text-white mb-2">My Projects</h2>
+              <p class="text-lg text-slate-400 text-center mb-12 max-w-2xl mx-auto">Here are a few projects I've worked on recently. Hover over them to see more details.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                  <!-- Project 1 -->
+                  <div class="group" style="perspective: 1000px;">
+                      <div class="relative w-full h-96 rounded-lg shadow-xl transition-transform duration-700 ease-in-out group-hover:[transform:rotateY(180deg)]" style="transform-style: preserve-3d;">
+                          <div class="absolute w-full h-full backface-hidden rounded-lg overflow-hidden border-2 border-slate-700">
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.GATK5BXDiiKyMCAOvVQhIgHaEH?cb=thfvnext&w=600&h=334&rs=1&pid=ImgDetMain&o=7&rm=3" alt="E-commerce Platform" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent">
+                              <h3 class="text-2xl font-bold text-white">ai&ml computer</h3>
+                            </div>
+                          </div>
+                          <div class="absolute w-full h-full backface-hidden rounded-lg bg-slate-800 p-6 flex flex-col justify-between border-2 border-cyan-500" style="transform: rotateY(180deg);">
+                            <div>
+                              <h3 class="text-2xl font-bold text-cyan-400 mb-3">ai&ml computer</h3>
+                              <p class="text-slate-300 mb-4">A full-stack solution with a modern UI, product management, and a secure checkout process.</p>
+                              <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">React</span>
+                                <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">Node.js</span>
+                                <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">Express</span>
+                                <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">MongoDB</span>
+                              </div>
+                            </div>
+                            <div class="flex justify-end space-x-4">
+                              <a href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                              </a>
+                              <a href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                              </a>
+                            </div>
+                          </div>
+                      </div>
+                  </div>
+                  <!-- Project 2 -->
+                  <div class="group" style="perspective: 1000px;">
+                      <div class="relative w-full h-96 rounded-lg shadow-xl transition-transform duration-700 ease-in-out group-hover:[transform:rotateY(180deg)]" style="transform-style: preserve-3d;">
+                          <div class="absolute w-full h-full backface-hidden rounded-lg overflow-hidden border-2 border-slate-700">
+                              <img src="https://www.finereport.com/en/wp-content/uploads/2024/05/Dashboard-%EF%BC%88by-FineReport%EF%BC%89-4.jpg" alt="Data Visualization Dashboard" class="w-full h-full object-cover">
+                              <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent">
+                                  <h3 class="text-2xl font-bold text-white">Data Visualization Dashboard</h3>
+                              </div>
+                          </div>
+                          <div class="absolute w-full h-full backface-hidden rounded-lg bg-slate-800 p-6 flex flex-col justify-between border-2 border-cyan-500" style="transform: rotateY(180deg);">
+                              <div>
+                                  <h3 class="text-2xl font-bold text-cyan-400 mb-3">Data Visualization Dashboard</h3>
+                                  <p class="text-slate-300 mb-4">An interactive dashboard for visualizing complex datasets using D3.js and React, providing real-time insights.</p>
+                                  <div class="flex flex-wrap gap-2 mb-4">
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">React</span>
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">D3.js</span>
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">TypeScript</span>
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">SASS</span>
+                                  </div>
+                              </div>
+                              <div class="flex justify-end space-x-4">
+                                  <a href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 transition-colors">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                  </a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <!-- Project 3 -->
+                  <div class="group" style="perspective: 1000px;">
+                      <div class="relative w-full h-96 rounded-lg shadow-xl transition-transform duration-700 ease-in-out group-hover:[transform:rotateY(180deg)]" style="transform-style: preserve-3d;">
+                          <div class="absolute w-full h-full backface-hidden rounded-lg overflow-hidden border-2 border-slate-700">
+                              <img src="https://i.ibb.co/5XKYZbVr/F8-B1-ED1-A-6-E43-4-AB6-9-A54-2610-EBD30-DA9.jpg" alt="Portfolio Website" class="w-full h-full object-cover">
+                              <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent">
+                                  <h3 class="text-2xl font-bold text-white">Portfolio Website</h3>
+                              </div>
+                          </div>
+                          <div class="absolute w-full h-full backface-hidden rounded-lg bg-slate-800 p-6 flex flex-col justify-between border-2 border-cyan-500" style="transform: rotateY(180deg);">
+                              <div>
+                                  <h3 class="text-2xl font-bold text-cyan-400 mb-3">Portfolio Website</h3>
+                                  <p class="text-slate-300 mb-4">This very portfolio, built to showcase 3D CSS animations and a clean, responsive design using Tailwind CSS.</p>
+                                  <div class="flex flex-wrap gap-2 mb-4">
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">HTML</span>
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full"> CSS</span>
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">jS</span>
+                                  </div>
+                              </div>
+                              <div class="flex justify-end space-x-4">
+                                 <a href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                  </a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <!-- Project 4 -->
+                  <div class="group" style="perspective: 1000px;">
+                      <div class="relative w-full h-96 rounded-lg shadow-xl transition-transform duration-700 ease-in-out group-hover:[transform:rotateY(180deg)]" style="transform-style: preserve-3d;">
+                          <div class="absolute w-full h-full backface-hidden rounded-lg overflow-hidden border-2 border-slate-700">
+                              <img src="https://picsum.photos/seed/project4/500/300" alt="Real-time Chat Application" class="w-full h-full object-cover">
+                              <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent">
+                                  <h3 class="text-2xl font-bold text-white">Real-time Chat Application</h3>
+                              </div>
+                          </div>
+                          <div class="absolute w-full h-full backface-hidden rounded-lg bg-slate-800 p-6 flex flex-col justify-between border-2 border-cyan-500" style="transform: rotateY(180deg);">
+                              <div>
+                                  <h3 class="text-2xl font-bold text-cyan-400 mb-3">Real-time Chat Application</h3>
+                                  <p class="text-slate-300 mb-4">A WebSocket-based chat app allowing for instant messaging, user presence, and private chat rooms.</p>
+                                  <div class="flex flex-wrap gap-2 mb-4">
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">Socket.IO</span>
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">React</span>
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">Express</span>
+                                      <span class="bg-slate-700 text-cyan-300 text-sm font-medium px-3 py-1 rounded-full">JWT</span>
+                                  </div>
+                              </div>
+                              <div class="flex justify-end space-x-4">
+                                  <a href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 transition-colors">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                  </a>
+                                  <a href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 transition-colors">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                  </a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-20">
+          <div class="container mx-auto px-6">
+              <h2 class="text-4xl font-bold text-center text-white mb-12">About Me</h2>
+              <div class="flex flex-col md:flex-row items-center gap-10">
+                  <div class="md:w-1/3 flex justify-center" style="perspective: 800px;">
+                      <div class="relative w-64 h-64 md:w-80 md:h-80 transition-transform duration-500 hover:[transform:rotateY(15deg)_rotateX(-10deg)]" style="transform-style: preserve-3d;">
+                        <img src="https://i.ibb.co/kZCHqMh/IMG-6596.jpg" alt="John Doe" class="rounded-lg w-full h-full object-cover shadow-2xl">
+                        <div class="absolute top-0 left-0 w-full h-full border-4 border-cyan-500 rounded-lg" style="transform: translateZ(-20px);"></div>
+                      </div>
+                  </div>
+                  <div class="md:w-2/3 text-center md:text-left">
+                      <p class="text-lg text-slate-400 mb-6">
+                       Student focused on frontend development, learning JavaScript, HTML and CSS. I make small projects and UI prototypes — perfect for class demos and assignments.
+
+
+                      </p>
+                      <p class="text-lg text-slate-400 mb-8">
+                       Skills: HTML, CSS, JavaScript, Git
+Interests: UI Design, Game-themed apps
+Languages: English, Hindi
+                      </p>
+                      <ul class="flex flex-wrap justify-center md:justify-start gap-3">
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm">JavaScript </li>
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm">TypeScript</li>
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm">React & Next.js</li>
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm">Node.js & Express</li>
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm"> CSS</li>
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm">Figma & UI/UX Design</li>
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm">app development</li>
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm">REST APIs</li>
+                          <li class="bg-slate-800 text-cyan-300 text-sm font-medium px-4 py-2 rounded-md shadow-sm">CI/CD & DevOps</li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+      </section>
+      
+      <!-- Contact Section -->
+      <section id="contact" class="py-20 bg-slate-900/50">
+          <div class="container mx-auto px-6">
+              <h2 class="text-4xl font-bold text-center text-white mb-2">Get In Touch</h2>
+              <p class="text-lg text-slate-400 text-center mb-12 max-w-2xl mx-auto">
+                Have a project in mind or just want to say hi? Feel free to send me a message.
+              </p>
+              <div class="max-w-3xl mx-auto">
+                  <form class="space-y-6" onsubmit="event.preventDefault(); alert('Thank you for your message!');">
+                      <div class="flex flex-col md:flex-row gap-6">
+                          <div class="w-full">
+                              <label for="name" class="block text-sm font-medium text-slate-400 mb-2">Name</label>
+                              <input type="text" id="name" class="w-full bg-slate-800 border border-slate-700 rounded-md py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition" required>
+                          </div>
+                          <div class="w-full">
+                              <label for="email" class="block text-sm font-medium text-slate-400 mb-2">Email</label>
+                              <input type="email" id="email" class="w-full bg-slate-800 border border-slate-700 rounded-md py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition" required>
+                          </div>
+                      </div>
+                      <div>
+                          <label for="message" class="block text-sm font-medium text-slate-400 mb-2">Message</label>
+                          <textarea id="message" rows="5" class="w-full bg-slate-800 border border-slate-700 rounded-md py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition" required></textarea>
+                      </div>
+                      <div class="text-center">
+                          <button type="submit" class="bg-cyan-500 text-white font-bold py-3 px-10 rounded-full hover:bg-cyan-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-500/20">
+                            Send Message
+                          </button>
+                      </div>
+                  </form>
+              </div>
+          </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800">
+        <div class="container mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-slate-400 text-center md:text-left mb-4 md:mb-0">
+             
+            </p>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg></a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" /></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('header');
+        if (header) {
+          window.addEventListener('scroll', () => {
+              if (window.scrollY > 10) {
+                  header.classList.add('scrolled');
+              } else {
+                  header.classList.remove('scrolled');
+              }
+          });
+        }
+
+        const yearSpan = document.getElementById('current-year');
+        if (yearSpan) {
+          yearSpan.textContent = new Date().getFullYear().toString();
+        }
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
